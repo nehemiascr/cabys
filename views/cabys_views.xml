@@ -4,57 +4,49 @@
 	<record id="action_categoria1" model="ir.actions.act_window">
 		<field name="name">Categoria 1</field>
 		<field name="res_model">cabys.categoria1</field>
-		<field name="view_type">form</field>
-		<field name="view_mode">tree,form</field>
+		<field name="view_mode">list,form</field>
 	</record>
 
 	<record id="action_categoria2" model="ir.actions.act_window">
 		<field name="name">Categoria 2</field>
 		<field name="res_model">cabys.categoria2</field>
-		<field name="view_type">form</field>
-		<field name="view_mode">tree,form</field>
+		<field name="view_mode">list,form</field>
 	</record>
 
 	<record id="action_categoria3" model="ir.actions.act_window">
 		<field name="name">Categoria 3</field>
 		<field name="res_model">cabys.categoria3</field>
-		<field name="view_type">form</field>
-		<field name="view_mode">tree,form</field>
+		<field name="view_mode">list,form</field>
 	</record>
 
 	<record id="action_categoria4" model="ir.actions.act_window">
 		<field name="name">Categoria 4</field>
 		<field name="res_model">cabys.categoria4</field>
-		<field name="view_type">form</field>
-		<field name="view_mode">tree,form</field>
+		<field name="view_mode">list,form</field>
 	</record>
 
 	<record id="action_categoria5" model="ir.actions.act_window">
 		<field name="name">Categoria 5</field>
 		<field name="res_model">cabys.categoria5</field>
-		<field name="view_type">form</field>
-		<field name="view_mode">tree,form</field>
+		<field name="view_mode">list,form</field>
 	</record>
 
 	<record id="action_categoria6" model="ir.actions.act_window">
 		<field name="name">Categoria 6</field>
 		<field name="res_model">cabys.categoria6</field>
-		<field name="view_type">form</field>
-		<field name="view_mode">tree,form</field>
+		<field name="view_mode">list,form</field>
 	</record>
 
 	<record id="action_categoria7" model="ir.actions.act_window">
 		<field name="name">Categoria 7</field>
 		<field name="res_model">cabys.categoria7</field>
-		<field name="view_type">form</field>
-		<field name="view_mode">tree,form</field>
+		<field name="view_mode">list,form</field>
 	</record>
 
 	<record id="action_categoria8" model="ir.actions.act_window">
 		<field name="name">Categoria 8</field>
 		<field name="res_model">cabys.categoria8</field>
-		<field name="view_type">form</field>
-		<field name="view_mode">tree,form</field>
+		<field name="view_mode">list,form</field>
 	</record>
 
 	<record id="cabys_catalog_import_wizard_form_view" model="ir.ui.view">
@@ -69,19 +61,19 @@
 						name="download_catalog" 
 						class="btn btn-info" 
 						type="object"  
-						attrs="{'invisible':[('cabys_excel_file','!=',False)]}"/>
+						invisible="cabys_excel_file"/>
 
 				<field colspan="4" 
 						string="Cargar catálogo en archivo de Excel" 
 						name="cabys_excel_file"
-						attrs="{'invisible':[('cabys_excel_file','!=',False)]}"/>			
+						invisible="cabys_excel_file"/>			
 
 				<field 	name="file_url"
-						attrs="{'invisible':[('cabys_excel_file','!=',False)]}"/>
+						invisible="cabys_excel_file"/>
 
 				<footer>
 					<field name="button_enable" invisible="1"/>
-					<button string="Importar Catálogo" name="update_catalog" type="object" class="oe_highlight" attrs="{'invisible':[('button_enable','=',False)]}"/>
+					<button string="Importar Catálogo" name="update_catalog" type="object" class="oe_highlight" invisible="not button_enable"/>
 					<button string="Cerrar esta ventana" class="btn btn-default" special="cancel"/>
 				</footer>
 			</form>
